@@ -18,6 +18,7 @@ def decrypt(cifra, chave_privada):
 # ===================================================
 # cuida da lista inteira, descriptografando caractere por caractere
 # ===================================================
+
 def descriptografar_mensagem(lista_cifras, chave_privada):
     resultado = ""
 
@@ -46,15 +47,19 @@ def executar_modulo_b():
         # a outra dupla vai entregar a lista tipo [1234, 5678, 910]
         entrada = input("Cole a mensagem cifrada (ex: [1234, 5678, ...]): ")
 
-#Nessa parte tive de entender como funciona os metodos, pra facilitar a leitura e remover os espcos e demais caracteres indesejaveis utilizei:
-# https://youtu.be/qJqoUMedgNI?si=n-AkC8fDtWNCXauW
+    #Nessa parte tive de entender como funciona os metodos, pra facilitar a leitura e remover os espcos e demais caracteres indesejaveis utilizei:
+    # https://youtu.be/qJqoUMedgNI?si=n-AkC8fDtWNCXauW
 
-        # remove espaços das pontas, depois remove os colchetes [ ]
+        # remove espaços das pontas(Strip), depois remove os colchetes [ ] (Preix e suffix)
         entrada = entrada.strip().removeprefix('[').removesuffix(']')
 
-        # corta na vírgula e converte cada pedaço pra inteiro
+        # aqui separo os numeros pela virgula
+        # removo os espacos com strip()
+        # e transformo tudo em inteiro usando int()
+     
         lista_cifras = [int(x.strip()) for x in entrada.split(',')]
 
+        # mostra quantos caracteres cifrados foram encontrados
         print(f"\nDetectado: {len(lista_cifras)} caracteres cifrados")
         print("Processando decifragem...")
 
